@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Use TanStack Start file-based routing instead of React Router DOM because route generation is part of the existing framework.
+- Use Lovable Cloud for persistence and authentication, with database access policies—not browser checks—enforcing admin permissions.
