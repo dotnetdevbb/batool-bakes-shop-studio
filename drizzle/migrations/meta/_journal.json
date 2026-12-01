@@ -8,6 +8,13 @@
       "when": 1796027836780,
       "tag": "0000_create_batool_bakes_store",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796109542105,
+      "tag": "0001_tighten_selected_settings_and_photo_access",
+      "breakpoints": true
     }
   ]
 }
