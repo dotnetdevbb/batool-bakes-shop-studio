@@ -26,6 +26,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -58,13 +59,14 @@ export type Database = {
           delivery_address: string
           delivery_type: Database["public"]["Enums"]["delivery_type"]
           id: string
-          items: Json
+          items: NonNullable<Json>
           order_notes: string
           status: Database["public"]["Enums"]["order_status"]
           subtotal: number
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_name: string
@@ -72,7 +74,7 @@ export type Database = {
           delivery_address?: string
           delivery_type?: Database["public"]["Enums"]["delivery_type"]
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           order_notes?: string
           status?: Database["public"]["Enums"]["order_status"]
           subtotal?: number
@@ -86,7 +88,7 @@ export type Database = {
           delivery_address?: string
           delivery_type?: Database["public"]["Enums"]["delivery_type"]
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           order_notes?: string
           status?: Database["public"]["Enums"]["order_status"]
           subtotal?: number
@@ -102,7 +104,7 @@ export type Database = {
           category_name: string
           compare_at_price: number | null
           created_at: string
-          customization_options: Json
+          customization_options: NonNullable<Json>
           description: string
           flavours: string[]
           id: string
@@ -116,15 +118,16 @@ export type Database = {
           price: number | null
           slug: string
           updated_at: string
-          variants: Json
+          variants: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           available_sizes?: string[]
           category_id?: string | null
           category_name?: string
           compare_at_price?: number | null
           created_at?: string
-          customization_options?: Json
+          customization_options?: NonNullable<Json>
           description?: string
           flavours?: string[]
           id?: string
@@ -138,7 +141,7 @@ export type Database = {
           price?: number | null
           slug: string
           updated_at?: string
-          variants?: Json
+          variants?: NonNullable<Json>
         }
         Update: {
           available_sizes?: string[]
@@ -146,7 +149,7 @@ export type Database = {
           category_name?: string
           compare_at_price?: number | null
           created_at?: string
-          customization_options?: Json
+          customization_options?: NonNullable<Json>
           description?: string
           flavours?: string[]
           id?: string
@@ -160,7 +163,7 @@ export type Database = {
           price?: number | null
           slug?: string
           updated_at?: string
-          variants?: Json
+          variants?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -177,15 +180,16 @@ export type Database = {
           avatar_path: string | null
           created_at: string
           display_name: string
-          preferences: Json
+          preferences: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_path?: string | null
           created_at?: string
           display_name?: string
-          preferences?: Json
+          preferences?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -193,7 +197,7 @@ export type Database = {
           avatar_path?: string | null
           created_at?: string
           display_name?: string
-          preferences?: Json
+          preferences?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -213,9 +217,10 @@ export type Database = {
           status: Database["public"]["Enums"]["review_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           comment: string
-          content_fingerprint?: string | null
+          content_fingerprint?: never
           created_at?: string
           customer_name: string
           id?: string
@@ -228,7 +233,7 @@ export type Database = {
         }
         Update: {
           comment?: string
-          content_fingerprint?: string | null
+          content_fingerprint?: never
           created_at?: string
           customer_name?: string
           id?: string
@@ -255,7 +260,7 @@ export type Database = {
           about_image_path: string | null
           about_title: string
           address: string
-          business_hours: Json
+          business_hours: NonNullable<Json>
           business_name: string
           contact_email: string
           contact_phone: string
@@ -270,12 +275,13 @@ export type Database = {
           updated_at: string
           whatsapp_number: string
         }
+        ComputedFields: never
         Insert: {
           about_content?: string
           about_image_path?: string | null
           about_title?: string
           address?: string
-          business_hours?: Json
+          business_hours?: NonNullable<Json>
           business_name?: string
           contact_email?: string
           contact_phone?: string
@@ -295,7 +301,7 @@ export type Database = {
           about_image_path?: string | null
           about_title?: string
           address?: string
-          business_hours?: Json
+          business_hours?: NonNullable<Json>
           business_name?: string
           contact_email?: string
           contact_phone?: string
@@ -319,6 +325,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -335,7 +342,64 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      storefront_settings: {
+        Row: {
+          about_content: string | null
+          about_image_path: string | null
+          about_title: string | null
+          address: string | null
+          business_hours: Json | null
+          business_name: string | null
+          contact_email: string | null
+          contact_phone: string | null
+          footer_text: string | null
+          hero_description: string | null
+          hero_heading: string | null
+          hero_image_path: string | null
+          instagram_url: string | null
+          logo_path: string | null
+          tiktok_url: string | null
+          whatsapp_number: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          about_content?: string | null
+          about_image_path?: string | null
+          about_title?: string | null
+          address?: string | null
+          business_hours?: Json | null
+          business_name?: string | null
+          contact_email?: string | null
+          contact_phone?: string | null
+          footer_text?: string | null
+          hero_description?: string | null
+          hero_heading?: string | null
+          hero_image_path?: string | null
+          instagram_url?: string | null
+          logo_path?: string | null
+          tiktok_url?: string | null
+          whatsapp_number?: string | null
+        }
+        Update: {
+          about_content?: string | null
+          about_image_path?: string | null
+          about_title?: string | null
+          address?: string | null
+          business_hours?: Json | null
+          business_name?: string | null
+          contact_email?: string | null
+          contact_phone?: string | null
+          footer_text?: string | null
+          hero_description?: string | null
+          hero_heading?: string | null
+          hero_image_path?: string | null
+          instagram_url?: string | null
+          logo_path?: string | null
+          tiktok_url?: string | null
+          whatsapp_number?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       has_role: {

@@ -15,6 +15,13 @@
       "when": 1796109542105,
       "tag": "0001_tighten_selected_settings_and_photo_access",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796196283434,
+      "tag": "0002_public_storefront_settings_projection",
+      "breakpoints": true
     }
   ]
 }
