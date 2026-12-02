@@ -32,3 +32,6 @@ use the editor.
 ## Application architecture
 - Use TanStack Start file-based routing instead of React Router DOM because route generation is part of the existing framework.
 - Use Lovable Cloud for persistence and authentication, with database access policies—not browser checks—enforcing admin permissions.
+- Use browser database operations for ordinary CRUD under row-level policies; reserve server functions for validated public review and media-signing flows.
+- Keep image buckets private; sign only images referenced by active products or approved reviews, and issue guest upload tokens only for random pending-image paths.
+- Serve visitor-facing business details through an explicit allow-listed view while keeping the complete settings record admin-only.
